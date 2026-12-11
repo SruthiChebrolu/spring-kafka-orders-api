@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: orders-api
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      properties:
+        spring.json.add.type.headers: false
+        enable.idempotence: true
+    consumer:
+      group-id: orders-api
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: com.sruthi.orders.order
+        spring.json.value.default.type: com.sruthi.orders.order.OrderCreatedEvent
+
+app:
+  kafka:
+    order-created-topic: orders.created
+  jwt:
+    # Demo only. In production, inject a 256-bit secret from AWS Secrets Manager or
+    # validate tokens from an OAuth 2.0 identity provider via issuer-uri instead.
+    secret: ${JWT_SECRET:change-me-to-a-long-random-256-bit-secret-value}
+    ttl-minutes: 30
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
