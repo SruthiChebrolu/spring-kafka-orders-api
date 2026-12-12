@@ -85,3 +85,7 @@ Actuator exposes `/actuator/health`, `/actuator/metrics` and `/actuator/promethe
 ## License
 
 MIT
+
+## Author
+
+Venkata Sai Sruthi Chebrolu · [Portfolio](https://sruthichebrolu.github.io) · [LinkedIn](https://www.linkedin.com/in/venkata10)
